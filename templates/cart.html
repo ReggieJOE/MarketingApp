@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Cart - ShopSmart{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Your Shopping Cart</h2>
+
+{% if cart_items %}
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td><img src="{% static 'images/' %}{{ item.product.id }}.jpg" width="60" alt="{{ item.product.name }}"></td>
+                <td>{{ item.product.name }}</td>
+                <td>${{ item.product.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.product.price|floatformat:2|add:"0"|floatformat:2|add:item.quantity|floatformat:2 }}</td>
+                <td>
+                    <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-sm btn-outline-danger">Remove</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-end">
+        <h4>Total: <strong>${{ total }}</strong></h4>
+        <a href="{% url 'checkout' %}" class="btn btn-success mt-2">Proceed to Checkout</a>
+    </div>
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
